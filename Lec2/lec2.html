@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html ng-app="FormApp">
+<head>
+  <title>AngularJS Single Form</title>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" >
+</head>
+<body ng-controller="FormCtrl">
+
+            <h2 style="display: flex ; justify-content: center;">LOGIN</h2>
+    <div style="display: flex ; justify-content: center;">
+
+<form ng-submit="MyForm()" class="p-4 border rounded shadow-sm bg-light" style="width: 300px;">
+  <div class="mb-3">
+    <label class="form-label text-success"
+    ng-if="user.email === 'admin@gmail.com' "> </label>
+    Email::</label>
+
+     <!-- email -->
+   <label class="form-label text-success" ng-if="user.email === 'admin@gmail.com'">correct email</label>
+   <!-- wrong email -->
+     <label class="form-label text-danger"
+       ng-if="user.email && user.email !== 'admin@gmail.com'"> Enter "admin@gmail.com" </label>
+   <!-- email -->
+
+    <input type="email" class="form-control" ng-model="user.email" placeholder="email" required>
+  </div>
+ 
+
+  <div class="mb-3">
+    <label class="form-label text-success">Password:</label>
+
+    <!-- password -->
+        <label class="form-label text-success" ng-if="user.password === '123456'">correct password</label>
+   <!-- wrong pass -->
+     <label class="form-label text-danger"
+       ng-if="user.password && user.password !== '123456'"> Enter "123456" </label>
+        <!-- password -->
+    <input type="password" class="form-control" ng-model="user.password" placeholder="password" required>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label text-success">First Name:</label>
+    <input type="text" class="form-control" ng-model="user.firstName" placeholder="first name" required>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label text-success">Last Name:</label>
+    <input type="text" class="form-control" ng-model="user.lastName" placeholder="last name" required>
+  </div>
+
+  <button  type="submit" class="btn btn-secondary w-100" 
+  ng-disabled="!user.email || !user.password"
+  >Submit</button>
+  <br>
+
+</form>
+
+
+
+    </div>
+  
+
+  <script>
+    var app = angular.module('FormApp', []);
+    app.controller('FormCtrl', function($scope) {
+      $scope.user = {};
+      $scope.submitted = false;
+
+
+      $scope.MyForm = function() {
+        if ($scope.user.email === "admin@gmail.com" && $scope.user.password === "123456") {
+            $scope.submitted = true;
+            alert("Form submitted successfully! Welcome, " + $scope.user.firstName + " " + $scope.user.lastName);   
+            } else {
+            $scope.submitted = false;
+            }
+        
+      };
+    });
+  </script>
+</body>
+</html>
